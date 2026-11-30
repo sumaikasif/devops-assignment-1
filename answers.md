@@ -246,3 +246,127 @@ It is safer to use `sudo` for single commands because it only gives temporary ad
 privileges for that specific command. If we stay logged in as root, any accidental mistake 
 (like deleting important system files) could destroy the whole system. With `sudo`, the system
 stays protected when we are doing normal tasks.
+
+## Part 4, Task 1
+
+Commands:
+```
+git checkout -b add-notes
+echo "These are my DevOps notes." >> notes.md
+git add notes.md
+git commit -m "Task 1: Add notes file"
+echo "Adding more notes for Part 4." >> notes.md
+git add notes.md
+git commit -m "Task 1: Edit notes file"
+git checkout main
+git merge add-notes
+git branch -d add-notes
+git log --oneline --graph
+```
+
+Output:
+Switched to a new branch 'add-notes'
+[add-notes 4cf48c2] Task 1: Add notes file
+ 1 file changed, 1 insertion(+)
+[add-notes 7232aa3] Task 1: Edit notes file
+ 1 file changed, 1 insertion(+)
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+Updating 7a17c0c..7232aa3
+Fast-forward
+ notes.md | 2 ++
+ 1 file changed, 2 insertions(+)
+Deleted branch add-notes (was 7232aa3).
+ 7232aa3 (HEAD -> main) Task 1: Edit notes file
+ 4cf48c2 Task 1: Add notes file
+ 7a17c0c (origin/main) Part 2: Completed Linux tasks, log analysis, process management and sudo
+ bcb2e04 Part 2 Task 3 & 4: Added log analysis and process management
+ 282fd5e Part 2 Task 1 & 2: Added folder structure, permissions and screenshot
+ 87dfe02 Part 3: Final commit to complete Git setup
+ 4385dfa Part 3 Task 4: Add notes file for 4th commit
+ c7539aa Part 3 Task 3: Update README with description
+ cb0cc1a Part 3 Task 2: Initial setup with README and gitignore
+
+Explanation:
+The merge was a **fast-forward**. This happened because no new commits were made to the main branch
+after I created the add-notes branch. Therefore, Git simply moved the main branch pointer forward
+to include the new commits from add-notes. There was no need to create a new merge commit, which is
+why the graph shows a straight line.
+
+## Part 4, Task 2
+
+Commands:
+```
+echo "Hello from main" > greeting.txt
+git add greeting.txt
+git commit -m "Task 2: Add greeting from main"
+git checkout -b branch-a
+echo "Hello from A" > greeting.txt
+git add greeting.txt
+git commit -m "Task 2: Update greeting from A"
+git checkout main
+git checkout -b branch-b
+echo "Hello from B" > greeting.txt
+git add greeting.txt
+git commit -m "Task 2: Update greeting from B"
+git checkout main
+git merge branch-a
+git merge branch-b
+cat greeting.txt
+```
+
+Output:
+Auto-merging greeting.txt
+CONFLICT (content): Merge conflict in greeting.txt
+Automatic merge failed; fix conflicts and then commit the result.
+<<<<<<< HEAD
+Hello from A
+=======
+Hello from B
+>>>>>>> branch-b
+
+Explanation:
+When I tried to merge branch-b into main, Git reported a conflict because both branch-a and branch-b modified the exact same line in greeting.txt.
+
+- `<<<<<<< HEAD` indicates the start of the conflicting content from the current branch (main, which has the changes from branch-a).
+- `=======` is the separator between the two conflicting versions.
+- `>>>>>>> branch-b` indicates the end of the conflicting content from the incoming branch (branch-b).
+
+Git could not resolve this automatically because it does not know which version is the correct one to keep, since both changes were made on the same line. Therefore, I had to manually resolve the conflict by keeping both greetings ("Hello from A" and "Hello from B"), removing the conflict markers, and then committing the resolved file.
+
+## Part 4, Task 3
+
+Commands:
+```
+git clone https://github.com/sumaikasif/devops-assignment-1-emaz.git sumaikasif-fork
+cd sumaikasif-fork
+git checkout -b add-sumaikasif-tip
+mkdir -p tips
+nano tips/sumaikasif.md
+git add tips/sumaikasif.md
+git commit -m "add sumaikasif devops tips"
+git remote set-url origin git@github.com:sumaikasif/devops-assignment-1-emaz.git
+git push -u origin add-sumaikasif-tip
+```
+
+Output:
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (4/4), 466 bytes | 233.00 KiB/s, done.
+Total 4 (delta 1), reused 0 (delta 0), pack-reused 0
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+remote: 
+remote: Create a pull request for 'add-sumaikasif-tip' on GitHub by visiting:
+remote:      https://github.com/sumaikasif/devops-assignment-1-emaz/pull/new/add-sumaikasif-tip
+remote: 
+To github.com:sumaikasif/devops-assignment-1-emaz.git
+ * [new branch]      add-sumaikasif-tip -> add-sumaikasif-tip
+branch 'add-sumaikasif-tip' set up to track 'origin/add-sumaikasif-tip'.
+
+Explanation:
+I forked my partner EmazAliKhan's repository, cloned it, created a branch `add-sumaikasif-tip`, and added a tips file. After fixing an authentication error by switching from HTTPS to SSH, I successfully pushed the branch. I opened a Pull Request to my partner's repository, which was reviewed and merged. I also reviewed and merged my partner's PR to my repository.
+
+**My PR to partner:** https://github.com/EmazAliKhan/devops-assignment-1/pull/3
+**Partner's PR to me:** https://github.com/sumaikasif/devops-assignment-1/pull/1
