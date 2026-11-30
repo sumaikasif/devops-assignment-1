@@ -370,3 +370,23 @@ I forked my partner EmazAliKhan's repository, cloned it, created a branch `add-s
 
 **My PR to partner:** https://github.com/EmazAliKhan/devops-assignment-1/pull/3
 **Partner's PR to me:** https://github.com/sumaikasif/devops-assignment-1/pull/1
+
+## Part 4, Task 4
+
+Commands:
+```
+echo "Notes for Part 6 will be added here." >> notes.md
+git add notes.md
+git commit -m "Part 4 Task 4: Add Part 6 notes - Closes #2"
+git push
+```
+
+Output:
+[main 92c80a2] Part 4 Task 4: Add Part 6 notes - Closes #2
+ 1 file changed, 1 insertion(+)
+(Ab git push ka jo output aaya ho woh yahan paste karein)
+
+Explanation:
+I created a GitHub Issue titled "Add Part 6 notes" with the label "documentation". To close it automatically, I made a commit with the message containing "Closes #2" and pushed it to main. GitHub automatically closed the issue when the commit was pushed.
+
+**Issue link:** https://github.com/sumaikasif/devops-assignment-1/issues/2
