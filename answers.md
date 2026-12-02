@@ -159,6 +159,9 @@ chmod 754 run.sh
 ls -l
 ```
 
+Screenshot:
+![Part 2 Task 2](screenshots/p2t2.png)
+
 Output:
 total 4
 drwxr-xr-x 4 sumaika sumaika 4096 Nov 26 22:19 data
@@ -179,7 +182,6 @@ grep "ERROR" server.log | wc -l
 grep "WARN" server.log | wc -l
 grep "ERROR" server.log | grep "disk"
 ```
-
 
 Output:
 5
@@ -205,6 +207,8 @@ sleep 600 &
 kill -9 2169
 ```
 
+Screenshot:
+![Part 2 Task 4](screenshots/p2t4.png)
 
 Output:
 [1] 2120
@@ -390,3 +394,73 @@ Explanation:
 I created a GitHub Issue titled "Add Part 6 notes" with the label "documentation". To close it automatically, I made a commit with the message containing "Closes #2" and pushed it to main. GitHub automatically closed the issue when the commit was pushed.
 
 **Issue link:** https://github.com/sumaikasif/devops-assignment-1/issues/2
+
+## Part 5, Task 1
+
+Commands:
+```
+sudo systemctl stop nginx
+sudo systemctl start apache2
+sudo systemctl status apache2
+sudo systemctl stop apache2
+sudo systemctl status apache2
+sudo systemctl start apache2
+sudo systemctl enable apache2
+sudo systemctl is-enabled apache2
+sudo journalctl -u apache2 --since today
+```
+
+Screenshot:
+![Part 5 Task 1](screenshots/p5t1.png)
+
+Output:
+● apache2.service - The Apache HTTP Server
+     Loaded: loaded (/usr/lib/systemd/system/apache2.service; enabled; preset: enabled)
+     Active: active (running) since Wed 2026-12-02 14:02:03 PKT; 24s ago
+(Yahan aap inactive (dead) aur enabled wala output bhi paste kar sakti hain)
+Dec 02 14:06:42 DESKTOP-IT1JRGC systemd[1]: Stopping apache2.service - The Apache HTTP Server...
+Dec 02 14:06:42 DESKTOP-IT1JRGC systemd[1]: apache2.service: Deactivated successfully.
+Dec 02 14:06:42 DESKTOP-IT1JRGC systemd[1]: Stopped apache2.service - The Apache HTTP Server.
+Dec 02 14:07:07 DESKTOP-IT1JRGC systemd[1]: Starting apache2.service - The Apache HTTP Server...
+Dec 02 14:07:07 DESKTOP-IT1JRGC systemd[1]: Started apache2.service - The Apache HTTP Server.
+
+Explanation:
+`systemctl start` starts the Apache service immediately for the current session. `systemctl enable`
+ configures the service to start automatically every time the system boots up. I installed Apache2,
+ had to stop nginx because it was using port 80, and successfully verified the start, stop, and
+ enable commands.
+
+## Part 5, Task 2
+
+Commands:
+```
+export APP_ENV=staging
+echo $APP_ENV
+printenv APP_ENV
+```
+Output:
+staging
+staging
+
+Explanation:
+I set the environment variable `APP_ENV` using the `export` command, and verified it using `echo` and `printenv`. However, when I opened a completely new terminal and ran `echo $APP_ENV`, it returned nothing. This is because `export` only creates a variable for the current terminal session. To make an environment variable permanent for all future sessions, I would need to edit the `~/.bashrc` file and add the export command there.
+
+## Part 5, Task 3
+
+Commands:
+```
+ssh-copy-id localhost
+ssh localhost
+echo "Hello from Sumaika" > hello-sumaika.txt
+scp hello-sumaika.txt localhost:~/
+cat ~/.ssh/authorized_keys
+```
+
+Output:
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPdcpu3zy5G3or/BURWBqY6FcBxRNiPcQLH1V4YnaSnW sumaikasif@gmail.com
+
+Screenshot:
+![Part 5 Task 3](screenshots/p5t3.png)
+
+Explanation:
+Since I did not have a partner available, I used `ssh localhost` as instructed...
