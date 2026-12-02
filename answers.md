@@ -464,3 +464,106 @@ Screenshot:
 
 Explanation:
 Since I did not have a partner available, I used `ssh localhost` as instructed...
+
+## Part 6, Task 1
+
+Commands:
+```
+nano scripts/sys_report.sh
+chmod +x scripts/sys_report.sh
+./scripts/sys_report.sh
+```
+
+Output:
+System Report
+-------------
+Hostname: DESKTOP-IT1JRGC
+Date: 2026-12-02
+Current User: sumaika
+Disk Usage of /:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  1.9G  954G   1% /
+
+Explanation:
+This script uses command substitution to store the hostname, date, and current user in variables, then prints them along with the disk usage of /. The output shows the system's hostname, today's date in YYYY-MM-DD format, the current logged-in user, and the disk space available on the root (/) partition.
+
+
+## Part 6, Task 2
+
+Commands:
+```
+nano scripts/backup_linux.sh
+chmod +x scripts/backup_linux.sh
+./scripts/backup_linux.sh
+tar -tzf ~/assignment/backups/linux-*.tar.gz
+mv ~/assignment/linux ~/assignment/linux_temp
+./scripts/backup_linux.sh
+echo $?
+mv ~/assignment/linux_temp ~/assignment/linux
+```
+
+Output:
+Backup successful! Created: /home/sumaika/assignment/backups/linux-2026-12-02-1508.tar.gz
+linux/
+linux/answers.md
+linux/data/
+linux/data/archive/
+linux/data/reports/
+linux/report.txt
+linux/run.sh
+Error: Source directory /home/sumaika/assignment/linux does not exist!
+1
+
+Explanation:
+This script creates a timestamped backup of the linux folder. It creates the backup folder if it is missing,
+and prints an error and exits with code 1 if the source folder does not exist. I successfully ran it normally
+to create a backup, and then tested the error case by renaming the source folder.
+
+## Part 6, Task 3
+
+Commands:
+```
+nano scripts/site_check.sh
+chmod +x scripts/site_check.sh
+./scripts/site_check.sh
+echo 
+sudo systemctl start apache2
+./scripts/site_check.sh
+```
+
+Output:
+OK
+0
+FAIL: 000
+1
+OK
+
+Explanation:
+The script uses curl to fetch the HTTP status code without printing the page. It prints "OK" and
+exits with 0 if the code is 200. Otherwise, it prints "FAIL" with the code and exits with 1. I
+tested this by stopping Apache to simulate a failure, and it correctly returned the exit code 1. 
+Then I started Apache again and it returned OK.
+
+
+## Part 6, Task 4
+
+Commands:
+```
+crontab -e
+crontab -l
+cat ~/assignment/cron.log
+```
+
+Output:
+# Edit this file to introduce tasks to be run by cron.
+#
+# (Yahan aapne jo lamba output bheja hai woh paste kar sakti hain, ya sirf aakhri line)
+*/2 * * * * /home/sumaika/devops-assignment-1/scripts/site_check.sh >> /home/sumaika/assignment/cron.log 2>&1
+
+OK
+OK
+
+Explanation:
+I scheduled the site_check.sh script to run every 2 minutes using crontab, appending all output and errors to ~/assignment/cron.log using absolute paths.
+(a) Every day at 14:30: `30 14 * * *`
+(b) Every Monday to Friday at 06:00: `0 6 * * 1-5`
