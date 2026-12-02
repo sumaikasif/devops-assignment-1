@@ -3,6 +3,50 @@
 **Name:** Sumaika 
 **Student ID:** 65651
 
+## Part 1
+
+### Task 1
+**Two problems in this setup:**
+1. **Communication Gap & Blame Game:** Developers finish work in 2 weeks but operations deploy in 3 months, leading to frustration and blaming each other when things break.
+2. **Slow Releases / Big Bang Deployments:** Waiting 3 months to deploy means a huge amount of code is pushed at once. This makes it very hard to find bugs and increases the risk of failure.
+
+**How DevOps fixes this:**
+1. DevOps encourages **Collaboration and Shared Responsibility**. Developers and Operations work together as one team, which removes the blame game.
+2. DevOps uses **CI/CD (Continuous Integration/Continuous Deployment)** to release small changes frequently (daily or weekly). This makes deployments safer and easier to fix if something breaks.
+
+### Task 2
+**Eight stages of the DevOps lifecycle and a free tool for each:**
+1. **Plan** (Jira)
+2. **Code** (Git / GitHub)
+3. **Build** (Maven / Jenkins)
+4. **Test** (Selenium / JUnit)
+5. **Release** (Jenkins / GitLab CI)
+6. **Deploy** (Docker / Kubernetes)
+7. **Operate** (Ansible / Terraform)
+8. **Monitor** (Prometheus / Grafana)
+
+### Task 3
+**Concrete actions for the five CALMS pillars:**
+* **Culture:** Hold a 10-minute daily standup meeting where everyone shares what they are working on without fear of blame.
+* **Automation:** Write Bash scripts or CI/CD pipelines to automate testing and deployment instead of doing it manually.
+* **Lean:** Break big tasks into smaller chunks and remove any steps in the workflow that do not add value.
+* **Measurement:** Use tools to track how many times deployments fail and how fast they are fixed (DORA metrics).
+* **Sharing:** Document the code properly and share knowledge with teammates using tools like GitHub.
+
+### Task 4
+**(a) Four DORA metrics:**
+* **Speed Metrics:**
+  1. Deployment Frequency (How often you deploy)
+  2. Lead Time for Changes (Time from code commit to deployment)
+* **Stability Metrics:**
+  3. Change Failure Rate (How many deployments fail)
+  4. Time to Restore Service (How fast you recover from a failure)
+
+**(b) Match practices to the Three Ways:**
+* Automated test that fails a push within minutes -> **Feedback** (You get quick feedback on your mistakes).
+* A blameless review after an outage -> **Continual Learning** (Learning from mistakes without blaming people).
+* Releasing small changes every day -> **Flow** (Keeping work moving smoothly without bottlenecks).
+
 ## Part 3, Task 1
 
 Commands:
